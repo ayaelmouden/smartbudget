@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBudget | Gestion financière</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <span>€</span>
+            <div>SmartBudget<small>Gestion intelligente</small></div>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Tableau de bord</a>
+            <a href="#transactions">⇄ Transactions</a>
+            <a href="#statistics">▥ Statistiques</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="tip">
+                💡
+                <h4>Petit conseil</h4>
+                <p>Économiser aujourd'hui, c'est préparer demain.</p>
+            </div>
+            <div class="user">
+                <div class="avatar">A</div>
+                <div>Aya Elmouden<small>Compte personnel</small></div>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div class="welcome">
+                <p>VOTRE ESPACE FINANCIER</p>
+                <h1>Bonjour, <span>Aya !</span></h1>
+                <small>Gérez votre argent simplement et efficacement.</small>
+            </div>
+            <button id="themeBtn">🌙 Mode sombre</button>
+        </header>
+
+        <section class="cards" id="dashboard">
+            <div class="card balance">
+                <div class="card-icon">◈</div>
+                <p>Solde disponible</p>
+                <h2 id="balance">0,00 DH</h2>
+                <small>Votre solde actuel</small>
+            </div>
+
+            <div class="card income">
+                <div class="card-icon">↗</div>
+                <p>Revenus</p>
+                <h2 id="income">0,00 DH</h2>
+                <small>Total des entrées</small>
+            </div>
+
+            <div class="card expense">
+                <div class="card-icon">↘</div>
+                <p>Dépenses</p>
+                <h2 id="expense">0,00 DH</h2>
+                <small>Total des sorties</small>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel">
+                <div class="section-title">
+                    <div>
+                        <p class="overline">GESTION FINANCIÈRE</p>
+                        <h3 id="formTitle">Nouvelle transaction</h3>
+                    </div>
+                    <span class="plus">＋</span>
+                </div>
+
+                <form id="transactionForm">
+                    <div class="type-buttons">
+                        <button type="button" class="type active" data-type="income">＋ Revenu</button>
+                        <button type="button" class="type" data-type="expense">− Dépense</button>
+                    </div>
+
+                    <label>Description</label>
+                    <input type="text" id="description"
+                           placeholder="Ex : Salaire, Courses..." required>
+
+                    <div class="form-row">
+                        <div>
+                            <label>Montant (DH)</label>
+                            <input type="number" id="amount"
+                                   placeholder="0.00" min="0.01" step="0.01" required>
+                        </div>
+                        <div>
+                            <label>Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+
+                    <label>Catégorie</label>
+                    <select id="category"></select>
+
+                    <button class="submit-btn" type="submit" id="submitBtn">
+                        ＋ Ajouter la transaction
+                    </button>
+
+                    <button type="button" id="cancelBtn" class="cancel hidden">
+                        Annuler
+                    </button>
+                </form>
+            </div>
+
+            <div class="panel" id="statistics">
+                <div class="section-title">
+                    <div>
+                        <p class="overline">ANALYSE FINANCIÈRE</p>
+                        <h3>Répartition des dépenses</h3>
+                    </div>
+                    <span class="chart-icon">▥</span>
+                </div>
+
+                <div class="chart-info">
+                    <h2 id="chartTotal">0,00 DH</h2>
+                    <small>Total des dépenses</small>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel history" id="transactions">
+            <div class="history-header">
+                <div>
+                    <p class="overline">VOTRE HISTORIQUE</p>
+                    <h3>Transactions récentes</h3>
+                </div>
+                <input type="search" id="search" placeholder="Rechercher...">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Catégorie</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Montant</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList"></tbody>
+                </table>
+            </div>
+
+            <div id="empty" class="empty">
+                <span>📊</span>
+                <h3>Aucune transaction</h3>
+                <p>Commencez par ajouter votre première opération.</p>
+            </div>
+        </section>
+
+        <footer>
+            Réalisé avec <span>♥</span> par Aya Elmouden · SmartBudget 2026
+        </footer>
+    </main>
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
